@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071522">
+<title>Dixit Prajapati | Industrial Automation & IIoT</title>
+<meta name="description" content="Dixit Prajapati — Industrial Automation, PLC, HMI, SCADA, Ignition, Node-RED and IIoT solutions.">
+<style>
+:root{
+  --bg:#071522;--bg2:#0b1e2d;--panel:#10283a;--panel2:#0c2131;
+  --ink:#edf5f8;--muted:#a7bbc6;--soft:#6f8998;--line:rgba(181,213,227,.16);
+  --accent:#53d6d0;--accent2:#9be8e2;--white:#fff;
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:
+ radial-gradient(ellipse at 82% 8%,rgba(83,214,208,.13),transparent 32%),
+ radial-gradient(ellipse at 5% 55%,rgba(52,112,153,.13),transparent 34%),
+ linear-gradient(135deg,#071522,#081a29 55%,#06121e)}
+a{color:inherit;text-decoration:none}
+button,a{-webkit-tap-highlight-color:transparent}
+.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+.nav{position:fixed;z-index:50;inset:0 0 auto;height:76px;background:rgba(7,21,34,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:18px;font-weight:850;letter-spacing:-.06em}
+.brand span{color:var(--accent)}
+.nav-links{display:flex;gap:27px;align-items:center;color:var(--muted);font-size:12px;font-weight:650}
+.nav-links a:hover,.nav-links a.active{color:var(--accent2)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:8px;font-size:12px;font-weight:750;letter-spacing:.02em;transition:.25s ease}
+.nav-cta,.btn.primary{background:var(--accent);color:#06202a;border:1px solid var(--accent)}
+.nav-cta:hover,.btn.primary:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn.secondary{border:1px solid rgba(190,220,231,.3);color:var(--ink);background:rgba(255,255,255,.025)}
+.btn.secondary:hover{border-color:var(--accent);color:var(--accent2);transform:translateY(-2px)}
+.menu-toggle{display:none;background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:19px}
+section{padding:112px 0}
+.hero{min-height:100vh;padding:145px 0 80px;display:flex;align-items:center;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:11px;color:var(--accent);font-size:10px;letter-spacing:.2em;font-weight:800;text-transform:uppercase}
+.eyebrow:before{content:"";width:27px;height:1px;background:var(--accent)}
+.hero h1{font-size:clamp(54px,7.5vw,100px);line-height:.96;letter-spacing:-.075em;margin:25px 0 22px;font-weight:850}
+.hero h1 span{color:var(--accent)}
+.hero-copy{max-width:620px;color:var(--muted);font-size:16px;line-height:1.85}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
+.meta-item small{display:block;color:var(--soft);font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px}
+.meta-item strong{font-size:12px;font-weight:650;color:#d8e7ed}
+.visual-shell{position:relative;min-height:490px;display:grid;place-items:center}
+.orbit{position:absolute;width:390px;height:390px;border:1px solid rgba(83,214,208,.2);border-radius:50%;box-shadow:0 0 80px rgba(83,214,208,.06),inset 0 0 70px rgba(83,214,208,.035)}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed rgba(83,214,208,.2);border-radius:50%;inset:30px}
+.orbit:after{inset:68px;border-style:solid;opacity:.55}
+.tech-card{position:relative;width:min(100%,390px);padding:28px;border:1px solid rgba(143,199,216,.26);border-radius:18px;background:linear-gradient(145deg,rgba(20,53,72,.94),rgba(8,27,42,.97));box-shadow:0 25px 90px rgba(0,0,0,.35);z-index:2}
+.tech-top{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:9px;letter-spacing:.16em}
+.status{display:inline-flex;align-items:center;gap:7px;color:var(--accent2);font-size:10px;letter-spacing:.08em}
+.status:before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent)}
+.circuit{height:190px;margin:24px 0 20px;position:relative;overflow:hidden;border-radius:12px;background:
+ linear-gradient(90deg,transparent 49.5%,rgba(83,214,208,.15) 50%,transparent 50.5%),
+ linear-gradient(0deg,transparent 49.5%,rgba(83,214,208,.15) 50%,transparent 50.5%),
+ radial-gradient(circle at center,rgba(83,214,208,.13),transparent 60%),#0a1c2b}
+.circuit svg{width:100%;height:100%}
+.tech-bottom{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:17px}
+.tech-bottom strong{display:block;font-size:20px;letter-spacing:-.04em}
+.tech-bottom span{color:var(--soft);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.float-chip{position:absolute;z-index:3;padding:10px 14px;border-radius:9px;border:1px solid var(--line);background:#102a3b;color:#c9e1e8;font-size:10px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.chip-a{top:55px;right:0}.chip-b{bottom:55px;left:-10px}.chip-c{bottom:8px;right:20px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
+.section-no{color:var(--soft);font-size:10px;letter-spacing:.18em;margin-bottom:12px}
+h2{font-size:clamp(38px,5.4vw,66px);line-height:1;letter-spacing:-.065em;font-weight:820}
+.section-intro{max-width:390px;color:var(--muted);font-size:13px;line-height:1.8}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.about-lead{font-size:clamp(23px,3vw,36px);line-height:1.25;letter-spacing:-.04em}
+.about-lead em{font-style:normal;color:var(--accent)}
+.about-body{color:var(--muted);font-size:14px;line-height:1.95}
+.about-points{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:27px}
+.point{padding:15px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025);font-size:11px;color:#d4e4ea}
+.point b{color:var(--accent);font-size:16px;margin-right:8px}
+.skills{background:linear-gradient(180deg,rgba(12,33,49,.2),rgba(12,33,49,.68),rgba(12,33,49,.2));border-top:1px solid rgba(181,213,227,.07);border-bottom:1px solid rgba(181,213,227,.07)}
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.skill{padding:25px;border-radius:13px;background:linear-gradient(145deg,rgba(18,47,65,.9),rgba(10,29,44,.92));border:1px solid var(--line);min-height:215px;transition:.25s}
+.skill:hover{transform:translateY(-5px);border-color:rgba(83,214,208,.5)}
+.skill-index{font-size:10px;color:var(--accent);letter-spacing:.15em}
+.skill h3{font-size:21px;letter-spacing:-.04em;margin:30px 0 9px}
+.skill p{color:var(--muted);font-size:12px;line-height:1.8}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-size:9px;padding:5px 8px;border:1px solid rgba(171,207,219,.19);border-radius:5px;color:#b9d0d9;background:rgba(255,255,255,.025)}
+.work-list{display:grid;gap:15px}
+.work{display:grid;grid-template-columns:.75fr 1.25fr;gap:38px;padding:29px;border:1px solid var(--line);border-radius:14px;background:rgba(13,35,51,.62);transition:.25s}
+.work:hover{border-color:rgba(83,214,208,.45);background:rgba(16,43,61,.8)}
+.work-label{color:var(--accent);font-size:9px;letter-spacing:.16em;font-weight:800}
+.work h3{font-size:25px;letter-spacing:-.045em;line-height:1.15;margin-top:12px}
+.work p{font-size:13px;color:var(--muted);line-height:1.85}
+.work-details{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.work-details span{font-size:9px;color:#c3d9e0;background:rgba(83,214,208,.07);border:1px solid rgba(83,214,208,.15);padding:6px 9px;border-radius:5px}
+.experience{background:#081a28}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.exp-card{position:relative;padding:25px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#102a3b,#0b2030);min-height:250px}
+.exp-date{font-size:9px;color:var(--accent);letter-spacing:.14em;font-weight:800}
+.exp-card h3{font-size:22px;line-height:1.2;letter-spacing:-.04em;margin:18px 0 8px}
+.exp-company{font-size:11px;color:#d5e6eb;font-weight:700;margin-bottom:13px}
+.exp-card p{font-size:12px;line-height:1.8;color:var(--muted)}
+.exp-type{display:inline-block;margin-top:18px;color:var(--soft);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.cta{padding:90px 0 105px}
+.cta-panel{position:relative;overflow:hidden;padding:55px;border:1px solid rgba(83,214,208,.3);border-radius:18px;background:linear-gradient(115deg,#123448,#0b2334 65%,#0b1c2b)}
+.cta-panel:after{content:"";position:absolute;width:350px;height:350px;border:1px solid rgba(83,214,208,.16);border-radius:50%;right:-100px;top:-180px;box-shadow:0 0 0 35px rgba(83,214,208,.025),0 0 0 75px rgba(83,214,208,.02)}
+.cta-panel h2{max-width:720px;font-size:clamp(38px,5.5vw,68px);position:relative;z-index:1}
+.cta-panel p{color:var(--muted);font-size:14px;margin:18px 0 27px;position:relative;z-index:1}
+.cta-panel .btn{position:relative;z-index:1}\n.contact-actions{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.contact-note{margin-top:20px;color:#8ea8b5;font-size:10px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--soft);font-size:9px;letter-spacing:.12em}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){
+ .hero-grid{gap:25px}.visual-shell{min-height:410px}.orbit{width:320px;height:320px}
+ .skill-grid{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:1fr}
+ .nav-links{gap:15px}
+}
+@media(max-width:700px){
+ .wrap{width:min(100% - 34px,var(--max))}
+ .nav{height:66px}.nav-cta{display:none}.menu-toggle{display:block}
+ .nav-links{display:none;position:absolute;top:66px;left:0;right:0;padding:20px 24px 24px;background:#091b29;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:18px}
+ .nav-links.open{display:flex}
+ section{padding:82px 0}.hero{padding:115px 0 65px;min-height:auto}
+ .hero-grid{grid-template-columns:1fr;gap:30px}.visual-shell{grid-row:1;min-height:340px}
+ .orbit{width:275px;height:275px}.tech-card{max-width:330px;padding:20px}.circuit{height:140px}
+ .chip-a{top:15px;right:0}.chip-b{bottom:25px;left:0}.chip-c{bottom:0;right:10px}
+ .hero h1{font-size:clamp(55px,15vw,82px);margin:20px 0}
+ .hero-copy{font-size:14px}.hero-meta{gap:18px;margin-top:30px}
+ .section-head{display:block;margin-bottom:32px}.section-intro{margin-top:18px}
+ .about-grid{grid-template-columns:1fr;gap:22px}.about-points{grid-template-columns:1fr 1fr}
+ .skill-grid{grid-template-columns:1fr}.skill{min-height:auto}
+ .work{grid-template-columns:1fr;gap:15px;padding:22px}.work h3{font-size:22px}
+ .cta-panel{padding:34px 24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#home">DIXIT<span>.</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="#contact">Let's Connect <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+ <div class="wrap hero-grid">
+  <div class="reveal">
+   <div class="eyebrow">Industrial Automation &amp; IIoT</div>
+   <h1>Engineering<br> smarter <span>systems.</span></h1>
+   <p class="hero-copy">I'm <strong>Dixit Prajapati</strong> — an Automation Engineer focused on PLC programming, HMI/SCADA development, machine testing, commissioning and industrial connectivity.</p>
+   <div class="hero-actions">
+    <a class="btn primary" href="#work">Explore My Work <span>↘</span></a>
+    <a class="btn secondary" href="#contact">Get In Touch <span>↗</span></a>
+   </div>
+   <div class="hero-meta">
+    <div class="meta-item"><small>Based in</small><strong>Ahmedabad, Gujarat</strong></div>
+    <div class="meta-item"><small>Focus</small><strong>PLC · HMI · SCADA · IIoT</strong></div>
+    <div class="meta-item"><small>Industry</small><strong>Industrial &amp; Pharma</strong></div>
+   </div>
+  </div>
+  <div class="visual-shell reveal" aria-label="Industrial automation inspired graphic">
+   <div class="orbit"></div>
+   <div class="float-chip chip-a">PLC / CONTROL</div>
+   <div class="float-chip chip-b">INDUSTRY 4.0</div>
+   <div class="float-chip chip-c">CONNECTED SYSTEMS</div>
+   <div class="tech-card">
+    <div class="tech-top"><span>CONTROL SYSTEM / 001</span><span class="status">ENGINEERING MODE</span></div>
+    <div class="circuit">
+     <svg viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#53d6d0" stroke-width="1.5" opacity=".8">
+       <path d="M25 95H95V48H145M95 95V145H145M215 48H265V95H335M215 145H265V95"/>
+       <path d="M145 48H180V25H215M145 145H180V165H215"/>
+       <rect x="145" y="65" width="70" height="60" rx="7" fill="#123c4b" stroke="#70e5dc"/>
+       <path d="M160 83H200M160 95H200M160 107H190"/>
+       <circle cx="25" cy="95" r="5" fill="#53d6d0"/><circle cx="335" cy="95" r="5" fill="#53d6d0"/>
+       <circle cx="145" cy="48" r="4" fill="#53d6d0"/><circle cx="145" cy="145" r="4" fill="#53d6d0"/>
+       <circle cx="215" cy="48" r="4" fill="#53d6d0"/><circle cx="215" cy="145" r="4" fill="#53d6d0"/>
+       <circle cx="180" cy="25" r="3" fill="#53d6d0"/><circle cx="180" cy="165" r="3" fill="#53d6d0"/>
+      </g>
+      <g fill="#a5d8df" font-family="Arial" font-size="8" letter-spacing="1.2">
+       <text x="12" y="82">INPUT</text><text x="290" y="82">OUTPUT</text>
+       <text x="155" y="58">PLC CPU</text><text x="151" y="139">LOGIC</text>
+      </g>
+     </svg>
+    </div>
+    <div class="tech-bottom"><div><strong>PLC</strong><span>Logic &amp; Control</span></div><div><strong>SCADA</strong><span>Monitoring</span></div><div><strong>IIoT</strong><span>Connectivity</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="wrap">
+  <div class="section-head reveal"><div><div class="section-no">01 / PROFILE</div><h2>About me.</h2></div><p class="section-intro">Practical engineering, reliable machine control and connected industrial systems.</p></div>
+  <div class="about-grid reveal">
+   <div class="about-lead">Turning machine requirements into <em>reliable automation solutions.</em></div>
+   <div>
+    <p class="about-body">I have hands-on experience developing PLC programs and HMI/SCADA applications across Siemens, Flexem, Panasonic, Horner and Mitsubishi platforms. My work includes operator interfaces, alarms, trends, recipes, system diagnostics, servo integration, industrial networking, commissioning and troubleshooting.</p>
+    <p class="about-body" style="margin-top:14px">My industrial connectivity and software experience includes Modbus RTU/TCP, EtherCAT, Ethernet/IP, PROFINET, MQTT, Node-RED, SQL Server, Python, HTTPS and REST API integration.</p>
+    <div class="about-points">
+     <div class="point"><b>01</b> Machine automation</div><div class="point"><b>02</b> SCADA &amp; visualization</div>
+     <div class="point"><b>03</b> Commissioning support</div><div class="point"><b>04</b> Industrial connectivity</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="skills" id="expertise">
+ <div class="wrap">
+  <div class="section-head reveal"><div><div class="section-no">02 / CAPABILITIES</div><h2>Technical<br>expertise.</h2></div><p class="section-intro">A combination of control engineering, industrial software and communication technologies.</p></div>
+  <div class="skill-grid">
+   <article class="skill reveal"><div class="skill-index">01 / CONTROL</div><h3>PLC Programming</h3><p>Machine sequence development, interlocks, I/O handling, troubleshooting and PLC-to-device communication.</p><div class="tags"><span class="tag">Siemens</span><span class="tag">Panasonic</span><span class="tag">Flexem</span><span class="tag">Mitsubishi</span><span class="tag">Horner</span><span class="tag">Delta</span></div></article>
+   <article class="skill reveal"><div class="skill-index">02 / OPERATOR INTERFACE</div><h3>HMI Development</h3><p>Operator screens, manual/auto operation, alarms, recipes, diagnostics and user-oriented interface design.</p><div class="tags"><span class="tag">WinCC Advanced</span><span class="tag">WinCC Professional</span><span class="tag">WinCC Unified</span><span class="tag">Flexem Studio</span></div></article>
+   <article class="skill reveal"><div class="skill-index">03 / VISUALIZATION</div><h3>SCADA Systems</h3><p>Industrial visualization, alarm handling, historical trends, user access and machine/plant monitoring.</p><div class="tags"><span class="tag">LabVIEW</span><span class="tag">TIA Portal</span><span class="tag">JMobile Studio</span><span class="tag">WinCC</span></div></article>
+   <article class="skill reveal"><div class="skill-index">04 / CONNECTIVITY</div><h3>Industrial IoT</h3><p>PLC data integration, dashboards, data exchange and connectivity between industrial devices and software.</p><div class="tags"><span class="tag">MQTT</span><span class="tag">Node-RED</span><span class="tag">Modbus RTU/TCP</span><span class="tag">EtherCAT</span><span class="tag">Ethernet/IP</span><span class="tag">PROFINET</span></div></article>
+   <article class="skill reveal"><div class="skill-index">05 / DATA</div><h3>Database &amp; Traceability</h3><p>SQL-backed records, recipe data structures, audit trail concepts, event logging and reporting.</p><div class="tags"><span class="tag">MS SQL Server</span><span class="tag">Python</span><span class="tag">REST API</span><span class="tag">HTTPS</span><span class="tag">Data Logging</span></div></article>
+   <article class="skill reveal"><div class="skill-index">06 / FIELD ENGINEERING</div><h3>Drives &amp; Commissioning</h3><p>Drive parameter checks, panel and I/O testing, machine trials, commissioning assistance and field fault finding.</p><div class="tags"><span class="tag">VFD</span><span class="tag">Servo Drives</span><span class="tag">Motor Control</span><span class="tag">Commissioning</span></div></article>
+  </div>
+ </div>
+</section>
+
+<section id="work">
+ <div class="wrap">
+  <div class="section-head reveal"><div><div class="section-no">03 / SELECTED WORK</div><h2>What I work on.</h2></div><p class="section-intro">A snapshot of the engineering activities and solution areas across my work.</p></div>
+  <div class="work-list">
+   <article class="work reveal"><div><div class="work-label">01 / PLC &amp; HMI ENGINEERING</div><h3>Machine Control &amp; Operator Interfaces</h3></div><div><p>Developed and optimized PLC programs using Siemens TIA Portal, Flexem, Panasonic, Horner and Mitsubishi platforms. Designed HMI interfaces for real-time monitoring and process control, including alarms, trends, recipes and system diagnostics.</p><div class="work-details"><span>PLC Programming</span><span>HMI Design</span><span>Alarms &amp; Trends</span><span>Recipes</span></div></div></article>
+   <article class="work reveal"><div><div class="work-label">02 / SCADA &amp; COMMISSIONING</div><h3>Visualization &amp; Site Support</h3></div><div><p>Designed SCADA/HMI applications using Siemens WinCC Advanced, WinCC Professional, WinCC Unified and Flexem Studio. Supported commissioning and troubleshooting with cross-functional engineering teams.</p><div class="work-details"><span>WinCC</span><span>Flexem Studio</span><span>Commissioning</span><span>Troubleshooting</span></div></div></article>
+   <article class="work reveal"><div><div class="work-label">03 / INDUSTRIAL CONNECTIVITY</div><h3>IIoT, Dashboards &amp; Data Logging</h3></div><div><p>Developed industrial IoT solutions using MQTT and Node-RED for real-time data acquisition, visualization, reporting and remote monitoring. Configured SQL Server databases for machine data logging, production tracking and historical analysis.</p><div class="work-details"><span>MQTT</span><span>Node-RED</span><span>SQL Server</span><span>Python</span></div></div></article>
+   <article class="work reveal"><div><div class="work-label">04 / INDUSTRIAL COMMUNICATION</div><h3>Device &amp; System Integration</h3></div><div><p>Worked with Modbus RTU/TCP, EtherCAT, Ethernet/IP, PROFINET and Industrial Ethernet. Implemented HTTPS-based communication and REST API integration for data exchange between industrial devices, servers and cloud platforms.</p><div class="work-details"><span>Modbus</span><span>EtherCAT</span><span>Ethernet/IP</span><span>REST API</span></div></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="experience" id="experience">
+ <div class="wrap">
+  <div class="section-head reveal"><div><div class="section-no">04 / CAREER JOURNEY</div><h2>Experience.</h2></div><p class="section-intro">Professional experience in electrical engineering, pharma machinery and industrial automation.</p></div>
+  <div class="timeline">
+   <article class="exp-card reveal"><div class="exp-date">2025 — PRESENT</div><h3>PLC, SCADA HMI – Project Engineer</h3><div class="exp-company">ACS Engitech Pvt. Ltd.</div><p>PLC development using Siemens TIA Portal and Flexem; SCADA/HMI design with WinCC Advanced, Professional, Unified and Flexem Studio; industrial communication, commissioning and troubleshooting.</p><span class="exp-type">PLC · SCADA · HMI</span></article>
+   <article class="exp-card reveal"><div class="exp-date">2023 — 2025</div><h3>PLC, HMI, Servo – Automation Engineer</h3><div class="exp-company">GET Automation and Services Pvt. Ltd.</div><p>PLC/HMI development, servo integration, Modbus and Ethernet/IP communication, MQTT-based IIoT, SQL Server logging, Node-RED dashboards, Python scripts and REST API/HTTPS integration.</p><span class="exp-type">Automation · IIoT · Servo</span></article>
+  </div>
+ </div>
+</section>
+
+
+<section id="education">
+ <div class="wrap">
+  <div class="section-head reveal"><div><div class="section-no">05 / EDUCATION &amp; TRAINING</div><h2>Learning<br>foundation.</h2></div><p class="section-intro">Engineering education supported by practical industrial automation training.</p></div>
+  <div class="timeline">
+   <article class="exp-card reveal"><div class="exp-date">ENGINEERING</div><h3>Mechanical Engineering</h3><div class="exp-company">Lukhdhirji Engineering College, Morbi</div><p>SPI: 7.57 · CGPA: 7.63</p><span class="exp-type">Degree</span></article>
+   <article class="exp-card reveal"><div class="exp-date">JANUARY 2023</div><h3>Industrial Automation Training</h3><div class="exp-company">Sofcon India Pvt. Ltd., Ahmedabad</div><p>PLC programming with Allen-Bradley RSLogix 500, Siemens S7-300 and Schneider M200; SCADA, HMI and industrial networking.</p><span class="exp-type">PLC · SCADA · HMI</span></article>
+   <article class="exp-card reveal"><div class="exp-date">JUNE 2022</div><h3>Industrial Automation Training</h3><div class="exp-company">Bosch Rexroth COE, Ahmedabad</div><p>15-day hands-on training in industrial automation, hydraulics and pneumatics; developed hydro-electric and electro-pneumatic circuits with industrial sensors.</p><span class="exp-type">Hydraulics · Pneumatics</span></article>
+  </div>
+ </div>
+</section>
+
+<section class="cta" id="contact">
+ <div class="wrap">
+  <div class="cta-panel reveal">
+   <div class="eyebrow">05 / CONTACT</div>
+   <h2>Have an automation challenge?</h2>
+   <p>Let's connect and discuss PLC, HMI, SCADA, industrial IoT or machine automation requirements.</p>
+   <div class="contact-actions">
+    <a class="btn primary" href="mailto:dixitp1233@gmail.com?subject=Automation%20Project%20Enquiry">Email Me <span>↗</span></a>
+    <a class="btn secondary" href="https://www.linkedin.com/in/dixitkuriya2002/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span>↗</span></a>
+   </div>
+   <div class="contact-note">Email: dixitp1233@gmail.com · Ahmedabad, Gujarat, India</div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><span>© <span id="year"></span> DIXIT PRAJAPATI</span><span>PLC · HMI · SCADA · SERVO · IIoT · INDUSTRIAL COMMUNICATION</span></div></footer>
+
+<script>
+const toggle=document.getElementById('menuToggle');
+const links=document.getElementById('navLinks');
+toggle.addEventListener('click',()=>{const open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰';});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
